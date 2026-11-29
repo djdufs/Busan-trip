@@ -2669,7 +2669,7 @@
   .rc-title{margin:5px 0 2px;font-size:18px;font-weight:800;letter-spacing:-.4px}
   .rc-sub{font-size:9.5px;color:#6b6558;line-height:1.5}
   .rc-rule{border:0;border-top:1px dashed #b9b3a3;margin:9px 0;width:100%}
-  .rc-rule.dot{border-top-style:dotted}
+  .rc-rule.rc-dot{border-top-style:dotted}
   .rc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10.5px;padding:2px 0;color:#4a463c}
   .rc-row b{font-size:11px;color:#14161c;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rc-row.big b{font-size:15px;letter-spacing:-.4px}
@@ -9264,8 +9264,8 @@
       '<hr class="rc-rule">' +
       '<div class="rc-lab">정산</div>' +
       '<table class="rc-table"><thead><tr><th>이름</th><th>결제</th><th>부담</th><th>차액</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<hr class="rc-rule dot">' +
-      (quote ? '<div class="rc-lab">한 줄 총평</div><p class="rc-quote">' + esc(quote) + '</p><hr class="rc-rule dot">' : '') +
+      '<hr class="rc-rule rc-dot">' +
+      (quote ? '<div class="rc-lab">한 줄 총평</div><p class="rc-quote">' + esc(quote) + '</p><hr class="rc-rule rc-dot">' : '') +
       endBarcodeHTML(m) +
       '<div class="rc-foot"><span>NO. 2026-1128-BUSAN</span><span>END CREDITS · THE END</span></div>';
   }
