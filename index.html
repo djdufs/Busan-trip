@@ -2568,6 +2568,138 @@
   body[data-theme="terminal"] .leaflet-tile-pane{filter:grayscale(1) invert(1) sepia(.45) hue-rotate(55deg) brightness(.8) contrast(1.05)}
   body[data-theme="terminal"] .kx-toggle.on em{color:#39ff14}
 
+  /* ================= 🎬 종방연 · 엔딩 크레딧 · 총결산 영수증 (2026-11-30) =================
+     테마 6종과 무관하게 같은 색으로 보이도록 자체 색을 고정한다. */
+  .endcta{
+    position:relative;display:flex;align-items:center;gap:11px;width:100%;margin:0 0 12px;
+    padding:14px 15px;border-radius:16px;text-align:left;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#101728 0%,#1e1a2e 52%,#2d1b25 100%);
+    border:1px solid #313a55;box-shadow:0 12px 28px rgba(9,17,29,.3);
+  }
+  .endcta::before{
+    content:"";position:absolute;top:-46%;right:-14%;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(239,90,60,.45),rgba(239,90,60,0) 68%);pointer-events:none;
+  }
+  .endcta-l{min-width:0;flex:1 1 auto;position:relative}
+  .endcta-k{display:block;font-size:9.5px;font-weight:800;letter-spacing:1.3px;color:#ffb9a6}
+  .endcta b{display:block;margin:3px 0;font-size:15.5px;font-weight:900;letter-spacing:-.4px}
+  .endcta-s{display:block;font-size:10.5px;color:#a7b3c9;line-height:1.45}
+  .endcta-go{flex:0 0 auto;font-size:11px;font-weight:850;padding:8px 11px;border-radius:999px;background:#fff;color:#181d2b;position:relative}
+
+  .endsheet{
+    position:fixed;inset:0;z-index:105;display:flex;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .26s;background:rgba(5,8,14,.9);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .endsheet.on{opacity:1;pointer-events:auto}
+  .end-in{
+    width:100%;max-width:620px;height:100%;display:flex;flex-direction:column;min-height:0;
+    background:radial-gradient(120% 60% at 50% 0%,#151d30 0%,#080b12 62%);color:#eef1f7;
+    transform:translateY(16px);opacity:.4;transition:transform .34s cubic-bezier(.2,.8,.3,1),opacity .34s;
+  }
+  .endsheet.on .end-in{transform:none;opacity:1}
+  .end-top{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    border-bottom:1px solid rgba(255,255,255,.08);background:rgba(8,11,18,.72);
+  }
+  .end-top .end-clap{font-size:15px}
+  .end-top .end-tt{font-size:10px;font-weight:850;letter-spacing:2.2px;color:#8f9db6}
+  .end-top .end-x{margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);color:#dfe6f2;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .end-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 15px calc(34px + env(safe-area-inset-bottom))}
+
+  .ed-hero{text-align:center;padding:10px 0 16px;position:relative}
+  .ed-hero::before,.ed-hero::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+  .ed-hero::before{top:0}
+  .ed-hero::after{bottom:0}
+  .ed-k{display:block;font-size:9.5px;font-weight:800;letter-spacing:2.4px;color:#93a1ba;margin-bottom:8px}
+  .ed-title{margin:0;font-size:29px;line-height:1.12;font-weight:900;letter-spacing:-1.1px;color:#fff;
+    text-shadow:0 6px 26px rgba(239,90,60,.38)}
+  .ed-title em{font-style:normal;color:#ff8b6a}
+  .ed-sub{margin:9px 0 0;font-size:11.5px;line-height:1.6;color:#9fadc4}
+  .ed-badge{display:inline-block;margin-top:12px;font-size:9.5px;font-weight:850;letter-spacing:1.6px;color:#0d1017;background:#e9eef8;border-radius:999px;padding:4px 12px}
+
+  .ed-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:11px;font-weight:850;letter-spacing:.4px;color:#cfd8e8}
+  .ed-h::after{content:"";flex:1 1 auto;height:1px;background:rgba(255,255,255,.1)}
+
+  .ed-roll{display:flex;flex-direction:column;gap:9px;margin:4px 0 20px}
+  .ed-cr{
+    position:relative;padding:10px 12px 10px 15px;border-radius:12px;background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.07);animation:edUp .5s both;
+  }
+  .ed-cr::before{content:"";position:absolute;left:6px;top:11px;bottom:11px;width:2px;border-radius:2px;background:linear-gradient(#ef5a3c,#7b5cff)}
+  .ed-cr-role{display:block;font-size:8.5px;font-weight:850;letter-spacing:1.4px;color:#8b98b0}
+  .ed-cr-name{display:block;font-size:17px;font-weight:900;letter-spacing:-.5px;color:#fff;margin:1px 0 2px}
+  .ed-cr-title{display:inline-block;font-size:10.5px;font-weight:800;color:#ffd0c2;background:rgba(239,90,60,.16);border:1px solid rgba(239,90,60,.3);border-radius:7px;padding:2px 7px}
+  .ed-cr-sub{display:block;margin-top:5px;font-size:10px;color:#93a1ba;font-variant-numeric:tabular-nums}
+  .ed-cr.crew{padding-left:15px;background:transparent;border-style:dashed}
+  .ed-cr.crew .ed-cr-name{font-size:13px;color:#cdd6e6}
+  @keyframes edUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .ed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:20px}
+  .ed-cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 8px;text-align:center}
+  .ed-cell i{display:block;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.6px;color:#8b98b0}
+  .ed-cell b{display:block;margin-top:3px;font-size:14px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+
+  .ed-ai{border-radius:14px;padding:13px 13px 11px;background:linear-gradient(160deg,rgba(123,92,255,.16),rgba(239,90,60,.1));border:1px solid rgba(160,140,255,.26);margin-bottom:20px}
+  .ed-ailist{display:flex;flex-direction:column;gap:7px;counter-reset:edline}
+  .ed-line{display:flex;gap:8px;font-size:12px;line-height:1.55;color:#e6ecf7}
+  .ed-line i{flex:0 0 auto;width:15px;height:15px;margin-top:1px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-style:normal;font-size:9px;font-weight:850;display:flex;align-items:center;justify-content:center}
+  .ed-ailist.loading .ed-line{color:#a8b4c8}
+  .ed-aifoot{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .ed-aifoot button{font-size:10.5px;font-weight:850;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.12);color:#e6ecf7;border:1px solid rgba(255,255,255,.16)}
+  .ed-aifoot button[disabled]{opacity:.55}
+  .ed-aifoot span{font-size:9.5px;color:#8b98b0;margin-left:auto;text-align:right}
+
+  .ed-div{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:9.5px;font-weight:850;letter-spacing:1.5px;color:#8b98b0}
+  .ed-div::before,.ed-div::after{content:"";flex:1 1 auto;height:1px;background:rgba(255,255,255,.14)}
+
+  .rc{
+    position:relative;background:#fffdf6;color:#14161c;border-radius:5px;padding:17px 15px 14px;
+    font-family:"Nanum Gothic Coding","Apple SD Gothic Neo","Malgun Gothic",monospace;
+    box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .rc::before,.rc::after{content:"";position:absolute;left:0;right:0;height:7px;background-repeat:repeat-x;background-size:10px 7px}
+  .rc::before{top:-7px;background-image:linear-gradient(135deg,transparent 5px,#fffdf6 0),linear-gradient(-135deg,transparent 5px,#fffdf6 0)}
+  .rc::after{bottom:-7px;background-image:linear-gradient(45deg,transparent 5px,#fffdf6 0),linear-gradient(-45deg,transparent 5px,#fffdf6 0)}
+  .rc-top{text-align:center}
+  .rc-brand{font-size:9px;letter-spacing:.6px;color:#8d8676}
+  .rc-title{margin:5px 0 2px;font-size:18px;font-weight:800;letter-spacing:-.4px}
+  .rc-sub{font-size:9.5px;color:#6b6558;line-height:1.5}
+  .rc-rule{border:0;border-top:1px dashed #b9b3a3;margin:9px 0}
+  .rc-rule.dot{border-top-style:dotted}
+  .rc-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10.5px;padding:2px 0;color:#4a463c}
+  .rc-row b{font-size:11px;color:#14161c;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rc-row.big b{font-size:15px;letter-spacing:-.4px}
+  .rc-k{white-space:nowrap}
+  .rc-lab{display:flex;align-items:center;gap:6px;font-size:8.5px;letter-spacing:.5px;color:#8d8676;margin:2px 0 5px}
+  .rc-lab::after{content:"";flex:1 1 auto;height:1px;background:#ded8c8}
+  .rc-table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}
+  .rc-table th{font-size:8.5px;font-weight:700;color:#8d8676;text-align:right;padding:0 0 3px;border-bottom:1px solid #ded8c8}
+  .rc-table th:first-child,.rc-table td:first-child{text-align:left}
+  .rc-table td{text-align:right;padding:3px 0;border-bottom:1px dotted #e7e2d4;color:#2a2822}
+  .rc-table tr:last-child td{border-bottom:0}
+  .rc-quote{margin:0;font-size:10.5px;line-height:1.55;color:#2a2822;background:#f4efe1;border-left:2px solid #c33f24;padding:6px 8px;border-radius:0 5px 5px 0}
+  .rc-bar{display:flex;align-items:flex-end;gap:1px;height:26px;margin:2px 0 4px}
+  .rc-bar i{display:block;background:#14161c;height:100%}
+  .rc-foot{display:flex;justify-content:space-between;gap:8px;font-size:8.5px;color:#8d8676;letter-spacing:.3px}
+  .rc-stamp{position:absolute;right:12px;top:96px;transform:rotate(-11deg);border:2px solid rgba(195,63,36,.62);color:rgba(195,63,36,.72);font-size:8px;font-weight:800;letter-spacing:.6px;padding:3px 5px;border-radius:3px;line-height:1.15;text-align:center}
+
+  .rc-btns{display:flex;flex-direction:column;gap:7px;margin-top:20px}
+  .rc-save{width:100%;padding:13px;border-radius:12px;font-size:13.5px;font-weight:850;color:#fff;
+    background:linear-gradient(135deg,#ef5a3c,#cf3f24);box-shadow:0 10px 22px rgba(207,63,36,.34)}
+  .rc-save[disabled]{opacity:.6}
+  .rc-copy{width:100%;padding:11px;border-radius:12px;font-size:12px;font-weight:800;color:#cfd8e8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .rc-note{margin:9px 0 0;font-size:9.5px;color:#8b98b0;text-align:center;line-height:1.55}
+  .rc-prev{margin-top:12px;padding:8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:center}
+  .rc-prev img{max-width:100%;border-radius:6px;display:block;margin:0 auto}
+  .rc-prev span{display:block;margin-top:6px;font-size:9.5px;color:#8b98b0}
+  @media (prefers-reduced-motion: reduce){
+    .ed-cr{animation:none}
+    .end-in{transition:none}
+  }
+
 </style>
 </head>
 <body>
@@ -2751,6 +2883,16 @@
       <span>👥 5인</span><span>🏨 한화리조트 해운대</span><span>🚄 서울 07:50 출발</span>
     </div>
   </section>
+
+  <!-- 🎬 여행 종료 후에만 보이는 종방연 입장 버튼 -->
+  <button class="endcta" id="btnEnd" type="button" hidden>
+    <span class="endcta-l">
+      <span class="endcta-k">END CREDITS · 여행 총결산</span>
+      <b>느그여행 종방연 &amp; 영수증</b>
+      <span class="endcta-s">5인 엔딩 크레딧 · 느그맨 5줄 요약 · 단톡방 박제용 영수증</span>
+    </span>
+    <span class="endcta-go">개봉하기 ›</span>
+  </button>
 
   <section class="wxcard collapsed" id="wxCard" aria-label="부산 해운대 광안리 날씨">
     <div class="wx-head" id="wxHead">
@@ -2957,6 +3099,58 @@
   </div>
 </aside>
 
+<!-- 🎬 종방연 — 엔딩 크레딧 + 총결산 영수증 (테마와 무관하게 자체 색으로 보인다) -->
+<aside class="endsheet" id="endSheet" role="dialog" aria-modal="true" aria-label="느그여행 종방연 — 엔딩 크레딧과 총결산 영수증" aria-hidden="true" inert>
+  <div class="end-in">
+    <div class="end-top">
+      <span class="end-clap" aria-hidden="true">🎬</span>
+      <span class="end-tt">END CREDITS · 느그여행 in Busan</span>
+      <button class="end-x" id="btnEndClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="end-body" id="endBody">
+      <section class="ed-hero">
+        <span class="ed-k">느그여행사(주) 배급 · 2026</span>
+        <h2 class="ed-title">느그여행 in <em>Busan</em></h2>
+        <p class="ed-sub" id="edSub">1박 2일 · 5인 · 15개 코스<br>2026.11.28 (토) 07:00 — 11.29 (일) 17:28</p>
+        <span class="ed-badge">상영 종료 · THE END</span>
+      </section>
+
+      <section aria-label="출연진 엔딩 크레딧">
+        <h3 class="ed-h">출연 · 칭호</h3>
+        <div class="ed-roll" id="edRoll"></div>
+      </section>
+
+      <section aria-label="여행 기록 하이라이트">
+        <h3 class="ed-h">여행 기록 하이라이트</h3>
+        <div class="ed-grid" id="edStats"></div>
+      </section>
+
+      <section class="ed-ai" aria-label="느그맨의 부산 5줄 요약">
+        <h3 class="ed-h">🦸 느그맨의 부산 5줄 요약</h3>
+        <div class="ed-ailist" id="edAi" aria-live="polite"></div>
+        <div class="ed-aifoot">
+          <button id="btnEndAi" type="button">↻ 다시 생성</button>
+          <span id="edAiMeta">데이터로 만든 요약</span>
+        </div>
+      </section>
+
+      <div class="ed-div">FINALE · 총결산 영수증</div>
+
+      <section class="rc" id="rcCard" aria-label="여행 총결산 영수증"></section>
+
+      <div class="rc-btns">
+        <button class="rc-save" id="btnRcSave" type="button">🖼️ 영수증 이미지 저장 (PNG)</button>
+        <button class="rc-copy" id="btnRcCopy" type="button">📋 단톡방 붙여넣기용 텍스트 복사</button>
+      </div>
+      <p class="rc-note">저장한 이미지를 단톡방에 올리면 박제 끝 · 840px 고해상도 PNG</p>
+      <div class="rc-prev" id="rcPrevBox" hidden>
+        <img id="rcPrev" alt="저장된 총결산 영수증 미리보기">
+        <span>방금 저장한 이미지 미리보기 · 길게 눌러 바로 저장해도 돼</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
 <div class="backdrop" id="backdrop"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="실용 정보" aria-hidden="true" inert>
   <div class="sheet-in">
@@ -2971,6 +3165,7 @@
       <button class="album-link" id="btnChat2" type="button">💬 5인 톡방 <span id="chatCount2">0개</span> <em>열기 ›</em></button>
       <button class="album-link" id="btnSettle2" type="button">💰 여행 정산 <span id="stCount2">0건</span> <em>정산하기 ›</em></button>
       <button class="album-link" id="btnGame2" type="button">🎮 커피내기 미니게임 <span>2종</span> <em>열기 ›</em></button>
+      <button class="album-link" id="btnEnd2" type="button">🎬 종방연 · 총결산 영수증 <span>엔딩 크레딧</span> <em>개봉하기 ›</em></button>
 
       <h3>✅ 필수 사전 예약 <span class="cnt" id="checkCnt">0 / 0</span></h3>
       <ul class="check" id="checklist"></ul>
@@ -3954,6 +4149,7 @@
       renderDay(currentView().day);
     }
     refresh();
+    endPaintCta();
   }
 
   function stopPlay() {
@@ -4308,13 +4504,14 @@
 
   /* ============ sheet ============ */
   function showSheet(node) {
-    [el.sheet, el.albumSheet, el.settleSheet, el.boardSheet, el.chatSheet, el.aiSheet, el.notifySheet, el.gameSheet].forEach(function (n) {
+    [el.sheet, el.albumSheet, el.settleSheet, el.boardSheet, el.chatSheet, el.aiSheet, el.notifySheet, el.gameSheet, el.endSheet].forEach(function (n) {
       if (!n) return;
       n.classList.remove('on'); n.setAttribute('aria-hidden', 'true'); n.setAttribute('inert', '');
     });
     if (node !== el.chatSheet && chat.open) chatTeardown();
     if (node !== el.gameSheet && mg.open) mgTeardown();
     if (node !== el.aiSheet && ai.open) aiOnClosed();
+    if (node !== el.endSheet && END.open) END.open = false;
     node.classList.add('on');
     node.removeAttribute('aria-hidden');
     node.removeAttribute('inert');
@@ -4322,13 +4519,14 @@
     document.body.style.overflow = 'hidden';
   }
   function closeSheets() {
-    [el.sheet, el.albumSheet, el.settleSheet, el.boardSheet, el.chatSheet, el.aiSheet, el.notifySheet, el.gameSheet].forEach(function (n) {
+    [el.sheet, el.albumSheet, el.settleSheet, el.boardSheet, el.chatSheet, el.aiSheet, el.notifySheet, el.gameSheet, el.endSheet].forEach(function (n) {
       if (!n) return;
       n.classList.remove('on'); n.setAttribute('aria-hidden', 'true'); n.setAttribute('inert', '');
     });
     if (chat.open) chatTeardown();
     if (mg.open) mgTeardown();
     if (ai.open) aiOnClosed();
+    END.open = false;
     el.backdrop.classList.remove('on');
     document.body.style.overflow = '';
   }
@@ -7745,7 +7943,7 @@
 
   function ntfRegister() {
     if (ntf.reg) return Promise.resolve(ntf.reg);
-    return navigator.serviceWorker.register('./sw.js?v=2026-11-29.1', { scope: './' }).then(function (reg) {
+    return navigator.serviceWorker.register('./sw.js?v=2026-11-30.1', { scope: './' }).then(function (reg) {
       ntf.reg = reg;
       return reg;
     });
@@ -8916,6 +9114,556 @@
     applyTheme(readTheme(), false);
   }
 
+  /* ===== END-CREDITS-BEGIN ===== */
+  /* ================= 🎬 종방연 — 엔딩 크레딧 + 총결산 영수증 =================
+     여행이 끝난 뒤 처음 들어오면 한 번 자동으로 열리고, 상단/실용 정보의 버튼으로 언제든 다시 연다.
+     숫자는 전부 실데이터(trip_expenses · trip_notes)에서 계산한다. */
+  const END_KEY = 'busan-end-credits.v1';   /* 자동 팝업 1회 */
+  const END_AI_KEY = 'busan-end-summary.v1'; /* 느그맨 5줄 요약 캐시 */
+  const END = { open: false, busy: false, lines: [], from: '', sig: '', aiTimer: null };
+
+  /* 칭호 → 엔딩 크레딧 배역 */
+  const END_ROLE = {
+    owner: '주연', credit: '조연', free: '특별출연', minus: '조연', pro: '조연',
+    coin: '카메오', zero: '조연', wall: '카메오', ready: '카메오'
+  };
+
+  const END_PROMPT = '우리 5인 부산 1박 2일 여행이 끝났어. 영화 엔딩 크레딧에 박을 "부산 여행 5줄 요약"을 써줘. ' +
+    '규칙: 정확히 5줄, 각 줄 42자 이내, 번호·불릿 없이 줄바꿈으로만 구분, 실제 톡방·메모·정산 데이터에 있는 사실만 사용, ' +
+    '과장 없이 유쾌한 반말, 마지막 5번째 줄은 단톡방에 박제할 한 줄 총평. 다른 말은 붙이지 마.';
+
+  /* 2026-11-29 17:28 KST(서울 도착) 이후면 여행 종료로 본다 */
+  function endTripEnded() { return Date.now() >= Date.UTC(2026, 10, 29, 8, 28, 0); }
+
+  function endModel() {
+    let d, t;
+    try { d = computeSettle(settle.rows, MEMBERS); } catch (e) { d = { total: 0, count: 0, avg: 0, members: MEMBERS, paid: {}, share: {}, bal: {}, transfers: [] }; }
+    try { t = computeTitles(settle.rows, MEMBERS); } catch (e) { t = { rows: [], owners: [], frees: [], stat: { total: 0, count: 0 } }; }
+    const notes = Array.isArray(share.notes) ? share.notes : [];
+    let photos = 0, chat = 0, memos = 0;
+    notes.forEach(function (r) {
+      if (safeImg(r && r.image_url)) photos += 1;
+      if (+(r && r.spot_id) === CHAT_SPOT) chat += 1; else memos += 1;
+    });
+    let big = null;
+    (settle.rows || []).forEach(function (r) {
+      const a = Math.round(+(r && r.amount) || 0);
+      if (a > 0 && (!big || a > big.amount)) big = { title: String((r && r.title) || '지출'), amount: a, payer: String((r && r.payer) || '') };
+    });
+    return { d: d, t: t, photos: photos, chat: chat, memos: memos, courses: SPOTS.length, big: big };
+  }
+
+  function endNames(list) { return (list || []).map(function (x) { return x.name; }).join('·'); }
+
+  function endSig(m) { return [m.d.count, m.d.total, m.photos, m.chat, m.memos].join('|'); }
+
+  /* ----- 데이터 기반 폴백 5줄 (AI가 느리거나 실패해도 바로 보여준다) ----- */
+  function endFallback(m) {
+    const L = [];
+    L.push('5명이 부산에서 1박 2일 — 코스 ' + m.courses + '개를 하나도 안 빼먹고 다 밟았다.');
+    if (m.d.count) L.push('지출 ' + m.d.count + '건 · 총 ' + won(m.d.total) + ', 1인 ' + won(m.d.avg) + '꼴로 끝났다.');
+    else L.push('지출은 0건 — 이번엔 정산할 것도 없이 깔끔하게 끝났다.');
+    if (m.t.owners.length) L.push('카드를 제일 많이 긁은 건 ' + endNames(m.t.owners) + ' (' + won(m.t.owners[0].paid) + ' 결제).');
+    else L.push('결제는 아무도 안 했다 — 지갑을 다들 잘 지켰다.');
+    if (m.t.frees.length) L.push('현금인출기 담당은 ' + endNames(m.t.frees) + ' — ' + won(Math.abs(m.t.frees[0].bal)) + '어치 잘 먹었다.');
+    else if (m.big) L.push('제일 센 지출은 ' + m.big.title + ' ' + won(m.big.amount) + '.');
+    else L.push('제일 센 지출도 아직 없다 — 다음엔 좀 써보자.');
+    L.push('남은 기록은 사진 ' + m.photos + '장 · 톡 ' + m.chat + ' · 메모 ' + m.memos + ' — 발은 부지런했다.');
+    return L.slice(0, 5);
+  }
+
+  /* ----- 렌더 ----- */
+  function endPaintCredits(m) {
+    const roll = el.edRoll;
+    if (!roll) return;
+    let html = '';
+    m.t.rows.forEach(function (x, i) {
+      html += '<div class="ed-cr" style="animation-delay:' + (i * 80) + 'ms">' +
+        '<span class="ed-cr-role">' + (END_ROLE[x.key] || '조연') + '</span>' +
+        '<b class="ed-cr-name">' + esc(x.name) + '</b>' +
+        '<span class="ed-cr-title">' + x.title.ic + ' ' + esc(x.title.nm) + '</span>' +
+        '<span class="ed-cr-sub">결제 ' + won(x.paid) + ' · ' + x.cnt + '건 · 부담 ' + won(x.share) + ' · ' +
+          (x.bal === 0 ? '차액 0원' : wonSigned(x.bal)) + '</span>' +
+      '</div>';
+    });
+    if (!m.t.rows.length) {
+      MEMBERS.forEach(function (name, i) {
+        html += '<div class="ed-cr" style="animation-delay:' + (i * 80) + 'ms">' +
+          '<span class="ed-cr-role">출연</span><b class="ed-cr-name">' + esc(name) + '</b>' +
+          '<span class="ed-cr-sub">기록 대기 중</span></div>';
+      });
+    }
+    const delay = (m.t.rows.length || 5) * 80 + 80;
+    html += '<div class="ed-cr crew" style="animation-delay:' + delay + 'ms">' +
+      '<span class="ed-cr-role">CREW</span><b class="ed-cr-name">🦸 느그맨</b>' +
+      '<span class="ed-cr-sub">5줄 요약 · 잔소리 담당</span></div>';
+    html += '<div class="ed-cr crew" style="animation-delay:' + (delay + 90) + 'ms">' +
+      '<span class="ed-cr-role">LOCATION</span><b class="ed-cr-name">광안리 · 해운대 · 서면</b>' +
+      '<span class="ed-cr-sub">배경 담당</span></div>';
+    roll.innerHTML = html;
+  }
+
+  function endPaintStats(m) {
+    if (!el.edStats) return;
+    const cells = [
+      ['📷', '사진', m.photos + '장'],
+      ['💬', '톡방', m.chat + '개'],
+      ['📝', '코스 메모', m.memos + '개'],
+      ['🧭', '코스', m.courses + '개'],
+      ['🧾', '지출', m.d.count + '건'],
+      ['💰', '총 지출', won(m.d.total)]
+    ];
+    el.edStats.innerHTML = cells.map(function (c) {
+      return '<div class="ed-cell"><i>' + c[0] + ' ' + c[1] + '</i><b>' + esc(c[2]) + '</b></div>';
+    }).join('');
+  }
+
+  function endPaintSummary(lines, meta, busy) {
+    if (!el.edAi) return;
+    END.lines = (lines || []).slice(0, 5);
+    el.edAi.className = 'ed-ailist' + (busy ? ' loading' : '');
+    el.edAi.innerHTML = END.lines.map(function (t, i) {
+      return '<div class="ed-line"><i>' + (i + 1) + '</i><span>' + esc(t) + '</span></div>';
+    }).join('');
+    if (el.edAiMeta) el.edAiMeta.textContent = meta || '';
+    if (el.btnEndAi) el.btnEndAi.disabled = false;
+  }
+
+  function endPaintReceipt(m) {
+    if (!el.rcCard) return;
+    const owners = m.t.owners.length ? endNames(m.t.owners) : '아직 없음';
+    const frees = m.t.frees.length ? endNames(m.t.frees) : (m.d.count ? '없음' : '아직 없음');
+    const rows = MEMBERS.map(function (name) {
+      const paid = Math.round(m.d.paid[name] || 0), share = Math.round(m.d.share[name] || 0), bal = Math.round(m.d.bal[name] || 0);
+      return '<tr><td>' + esc(name) + '</td><td>' + wonNum(paid) + '</td><td>' + wonNum(share) + '</td><td>' + (bal === 0 ? '0' : (bal > 0 ? '+' : '−') + wonNum(Math.abs(bal))) + '</td></tr>';
+    }).join('');
+    const quote = END.lines.length ? END.lines[END.lines.length - 1] : '';
+    el.rcCard.innerHTML =
+      '<div class="rc-stamp">박제용<br>END</div>' +
+      '<div class="rc-top">' +
+        '<div class="rc-brand">*** 느그여행사(주) ***</div>' +
+        '<div class="rc-title">느그여행 in Busan</div>' +
+        '<div class="rc-sub">부산 1박 2일 총결산 영수증<br>2026.11.28 (토) ~ 11.29 (일) · 5인</div>' +
+      '</div>' +
+      '<hr class="rc-rule">' +
+      '<div class="rc-row big"><span class="rc-k">총 지출</span><b>' + won(m.d.total) + '</b></div>' +
+      '<div class="rc-row"><span class="rc-k">1인당 정산</span><b>' + won(m.d.avg) + '</b></div>' +
+      '<div class="rc-row"><span class="rc-k">지출 건수</span><b>' + m.d.count + '건</b></div>' +
+      '<div class="rc-row"><span class="rc-k">다녀온 코스</span><b>' + m.courses + '개</b></div>' +
+      '<div class="rc-row"><span class="rc-k">사진 · 톡방 · 메모</span><b>' + m.photos + ' · ' + m.chat + ' · ' + m.memos + '</b></div>' +
+      '<hr class="rc-rule">' +
+      '<div class="rc-lab">칭호</div>' +
+      '<div class="rc-row"><span class="rc-k">💸 카드깡 최다빈도</span><b>' + esc(owners) + '</b></div>' +
+      '<div class="rc-row"><span class="rc-k">🏧 현금인출기</span><b>' + esc(frees) + '</b></div>' +
+      '<hr class="rc-rule">' +
+      '<div class="rc-lab">정산</div>' +
+      '<table class="rc-table"><thead><tr><th>이름</th><th>결제</th><th>부담</th><th>차액</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<hr class="rc-rule dot">' +
+      (quote ? '<div class="rc-lab">한 줄 총평</div><p class="rc-quote">' + esc(quote) + '</p><hr class="rc-rule dot">' : '') +
+      endBarcodeHTML(m) +
+      '<div class="rc-foot"><span>NO. 2026-1128-BUSAN</span><span>END CREDITS · THE END</span></div>';
+  }
+
+  function endBarsCode(seed) {
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = (h * 131 + seed.charCodeAt(i)) % 1000003;
+    const bars = [];
+    for (let i = 0; i < 62; i++) {
+      h = (h * 1103515245 + 12345) % 2147483648;
+      const r = h % 100;
+      bars.push({ w: r < 34 ? 1 : (r < 74 ? 2 : 3), g: r < 50 ? 1 : 2 });
+    }
+    return bars;
+  }
+
+  function endBarcodeHTML(m) {
+    const bars = endBarsCode('2026-1128-BUSAN|' + m.d.total + '|' + m.d.count);
+    return '<div class="rc-bar" aria-hidden="true">' + bars.map(function (b) {
+      return '<i style="width:' + b.w + 'px;margin-right:' + b.g + 'px"></i>';
+    }).join('') + '</div>';
+  }
+
+  function endPaintAll() {
+    const m = endModel();
+    if (el.edSub) el.edSub.innerHTML = '1박 2일 · ' + MEMBERS.length + '인 · ' + m.courses + '개 코스<br>2026.11.28 (토) 07:00 — 11.29 (일) 17:28';
+    endPaintCredits(m);
+    endPaintStats(m);
+    if (!END.lines.length || END.sig !== endSig(m)) {
+      const c = endReadCache();
+      if (c && c.sig === endSig(m) && c.lines.length >= 3) {
+        END.sig = c.sig;
+        endPaintSummary(c.lines, '느그맨 작성 · 저장된 요약');
+      } else {
+        END.sig = endSig(m);
+        endPaintSummary(endFallback(m), '데이터로 만든 요약 — 느그맨이 쓰는 중…', true);
+      }
+    }
+    endPaintReceipt(m);
+    if (el.rcPrevBox && !el.rcPrevBox.hidden && el.rcPrev) el.rcPrev.removeAttribute('src');
+    return m;
+  }
+
+  /* ----- 느그맨 5줄 요약 ----- */
+  function endReadCache() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(END_AI_KEY) || 'null');
+      if (!raw || !Array.isArray(raw.lines)) return null;
+      const lines = raw.lines.map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 5);
+      if (lines.length < 3) return null;
+      return { sig: String(raw.sig || ''), lines: lines, at: +raw.at || 0 };
+    } catch (e) { return null; }
+  }
+
+  function endWriteCache(sig, lines) {
+    try { localStorage.setItem(END_AI_KEY, JSON.stringify({ sig: sig, lines: lines, at: Date.now() })); } catch (e) {}
+  }
+
+  function endParseLines(reply) {
+    return aiCleanReply(String(reply || ''))
+      .split(/\n+/)
+      .map(function (s) { return s.replace(/^\s*(?:[0-9]+[.)\-]\s*|[-*•]\s*)/, '').trim(); })
+      .filter(Boolean)
+      .slice(0, 5);
+  }
+
+  function endAskAi(force) {
+    if (END.busy) return;
+    const m = endModel();
+    const sig = endSig(m);
+    if (!force) {
+      const c = endReadCache();
+      if (c && c.sig === sig) { endPaintSummary(c.lines, '느그맨 작성 · 저장된 요약'); endPaintReceipt(m); return; }
+    }
+    END.busy = true;
+    if (el.btnEndAi) { el.btnEndAi.disabled = true; el.btnEndAi.textContent = '느그맨이 쓰는 중…'; }
+    if (el.edAiMeta) el.edAiMeta.textContent = '느그맨이 쓰는 중…';
+
+    let ctx = { note: 'context 오류' };
+    try { ctx = aiContext(); } catch (e) {
+      try { ctx = { settlement: { total: m.d.total, count: m.d.count, members: MEMBERS }, chat_recent: chatRows().slice(-10), course_notes: courseNotes().slice(0, 8) }; } catch (e2) {}
+    }
+    const body = { messages: [{ role: 'user', content: END_PROMPT }], context: ctx };
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const to = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 30000);
+    const fin = function () {
+      clearTimeout(to);
+      END.busy = false;
+      if (el.btnEndAi) { el.btnEndAi.disabled = false; el.btnEndAi.textContent = '↻ 다시 생성'; }
+    };
+
+    fetch(AI_FN, {
+      method: 'POST',
+      headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctrl ? ctrl.signal : undefined,
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        let j = null;
+        try { j = JSON.parse(txt); } catch (e) {}
+        return { ok: r.ok, j: j || {} };
+      });
+    }).then(function (res) {
+      const lines = (res.ok && res.j.ok && res.j.reply) ? endParseLines(res.j.reply) : [];
+      fin();
+      if (lines.length >= 3) {
+        endWriteCache(sig, lines);
+        END.sig = sig;
+        endPaintSummary(lines, '느그맨 작성 · Gemini');
+        endPaintReceipt(m);
+        return;
+      }
+      endPaintSummary(endFallback(m), '느그맨 연결 실패 — 데이터 요약', false);
+    }).catch(function () {
+      fin();
+      endPaintSummary(endFallback(m), '느그맨 지연 — 데이터 요약', false);
+    });
+  }
+
+  /* ----- 이미지(PNG) 생성 ----- */
+  function endEnsureFonts() {
+    return new Promise(function (resolve) {
+      let done = false;
+      const fin = function () { if (!done) { done = true; resolve(); } };
+      setTimeout(fin, 2500);
+      try {
+        if (document.fonts && document.fonts.load) {
+          Promise.all([
+            document.fonts.load('400 12px "Nanum Gothic Coding"'),
+            document.fonts.load('700 12px "Nanum Gothic Coding"')
+          ]).then(function () { return document.fonts.ready; }).then(fin).catch(fin);
+        } else fin();
+      } catch (e) { fin(); }
+    });
+  }
+
+  function endDrawReceipt(m) {
+    const S = 2, W = 420, PAD = 24;
+    const INK = '#14161c', MUT = '#6b6558', LINE = '#b9b3a3', ACC = '#c33f24';
+    const mono = function (w, s) { return w + ' ' + s + 'px "Nanum Gothic Coding","Apple SD Gothic Neo","Malgun Gothic",monospace'; };
+    const sans = function (w, s) { return w + ' ' + s + 'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif'; };
+    const bars = endBarsCode('2026-1128-BUSAN|' + m.d.total + '|' + m.d.count);
+
+    function pass(ctx, draw) {
+      let y = PAD + 6;
+      ctx.textBaseline = 'alphabetic';
+      const t = function (str, x, yy, font, color, align) {
+        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+        if (draw) ctx.fillText(str, x, yy);
+      };
+      const center = function (str, font, color, gap) {
+        t(str, W / 2, y, font, color, 'center'); y += gap;
+      };
+      const rule = function () {
+        if (draw) {
+          ctx.save(); ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(PAD, Math.round(y) + 0.5); ctx.lineTo(W - PAD, Math.round(y) + 0.5); ctx.stroke(); ctx.restore();
+        }
+        y += 15;
+      };
+      const row = function (k, v, big) {
+        y += big ? 22 : 15;
+        t(k, PAD, y, mono('400', big ? 12 : 10.5), MUT);
+        t(v, W - PAD, y, mono(big ? '700' : '400', big ? 15 : 11), INK, 'right');
+      };
+      const wrap = function (str, maxW, font) {
+        ctx.font = font;
+        const out = []; let cur = '';
+        const cs = String(str).split('');
+        for (let i = 0; i < cs.length; i++) {
+          const ch = cs[i];
+          if (ch === '\n') { out.push(cur); cur = ''; continue; }
+          const nx = cur + ch;
+          if (cur && ctx.measureText(nx).width > maxW) { out.push(cur); cur = ch; } else cur = nx;
+        }
+        out.push(cur);
+        return out;
+      };
+
+      /* 머리 */
+      center('*** 느그여행사(주) ***', mono('400', 9), '#8d8676', 24);
+      center('느그여행 in Busan', sans('900', 25), INK, 17);
+      center('부산 1박 2일 총결산 영수증', mono('700', 10.5), MUT, 14);
+      center('2026.11.28 (토) ~ 11.29 (일) · 5인', mono('400', 9.5), MUT, 9);
+      rule();
+
+      row('총 지출', won(m.d.total), true);
+      row('1인당 정산', won(m.d.avg));
+      row('지출 건수', m.d.count + '건');
+      row('다녀온 코스', m.courses + '개');
+      row('사진', m.photos + '장');
+      row('톡방', m.chat + '개');
+      row('코스 메모', m.memos + '개');
+      rule();
+
+      /* 칭호 */
+      y += 3; center('[ 칭 호 ]', mono('700', 8.5), '#8d8676', 13);
+      const owners = m.t.owners.length ? endNames(m.t.owners) : '없음';
+      const frees = m.t.frees.length ? endNames(m.t.frees) : (m.d.count ? '없음' : '없음');
+      y += 15; t('카드깡 최다빈도', PAD, y, mono('400', 10), MUT); t(owners, W - PAD, y, mono('700', 10.5), INK, 'right');
+      y += 15; t('현금인출기', PAD, y, mono('400', 10), MUT); t(frees, W - PAD, y, mono('700', 10.5), INK, 'right');
+      if (m.big) { y += 15; t('최고 지출', PAD, y, mono('400', 10), MUT); t(m.big.title + ' ' + wonNum(m.big.amount), W - PAD, y, mono('700', 10.5), INK, 'right'); }
+      rule();
+
+      /* 정산 표 */
+      y += 3; center('[ 정 산 ]', mono('700', 8.5), '#8d8676', 12);
+      t('이름', PAD, y, mono('700', 8.5), '#8d8676');
+      t('결제', 214, y, mono('700', 8.5), '#8d8676', 'right');
+      t('부담', 308, y, mono('700', 8.5), '#8d8676', 'right');
+      t('차액', W - PAD, y, mono('700', 8.5), '#8d8676', 'right');
+      y += 5;
+      if (draw) {
+        ctx.save(); ctx.strokeStyle = '#ded8c8'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(PAD, Math.round(y) + 0.5); ctx.lineTo(W - PAD, Math.round(y) + 0.5); ctx.stroke(); ctx.restore();
+      }
+      MEMBERS.forEach(function (name) {
+        const paid = Math.round(m.d.paid[name] || 0), share = Math.round(m.d.share[name] || 0), bal = Math.round(m.d.bal[name] || 0);
+        y += 14;
+        t(name, PAD, y, mono('400', 10), '#2a2822');
+        t(wonNum(paid), 214, y, mono('400', 10), '#2a2822', 'right');
+        t(wonNum(share), 308, y, mono('400', 10), '#2a2822', 'right');
+        t(bal === 0 ? '0' : (bal > 0 ? '+' : '−') + wonNum(Math.abs(bal)), W - PAD, y, mono('700', 10), bal < 0 ? ACC : '#2a2822', 'right');
+      });
+      rule();
+
+      /* 느그맨 5줄 */
+      y += 2;
+      t('[ 느그맨 5줄 요약 ]', PAD, y, mono('700', 8.5), '#8d8676');
+      y += 14;
+      END.lines.slice(0, 5).forEach(function (line, i) {
+        const parts = wrap((i + 1) + '. ' + line, W - PAD * 2, sans('400', 11));
+        parts.forEach(function (p, j) {
+          y += 15;
+          t(p, PAD + (j ? 14 : 0), y, sans('400', 11), '#2a2822');
+        });
+        y += 3;
+      });
+      rule();
+
+      /* 바코드 + 꼬리 */
+      y += 8;
+      if (draw) {
+        let x = PAD;
+        ctx.fillStyle = INK;
+        bars.forEach(function (b) {
+          if (x + b.w > W - PAD) return;
+          ctx.fillRect(x, y - 18, b.w, 18);
+          x += b.w + b.g;
+        });
+      }
+      y += 14;
+      t('NO. 2026-1128-BUSAN · 박제용', PAD, y, mono('400', 8.5), '#8d8676');
+      t('END CREDITS · THE END', W - PAD, y, mono('700', 8.5), ACC, 'right');
+      y += PAD;
+      return y;
+    }
+
+    const measure = document.createElement('canvas').getContext('2d');
+    const h = Math.ceil(pass(measure, false));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(W * S);
+    cv.height = Math.round(h * S);
+    const ctx = cv.getContext('2d');
+    ctx.scale(S, S);
+    ctx.fillStyle = '#fffdf6';
+    ctx.fillRect(0, 0, W, h);
+    pass(ctx, true);
+    return cv;
+  }
+
+  function endSavePng() {
+    if (!el.btnRcSave) return;
+    const btn = el.btnRcSave;
+    btn.disabled = true;
+    btn.textContent = '영수증 그리는 중…';
+    const m = endModel();
+    endEnsureFonts().then(function () {
+      let cv = null;
+      try { cv = endDrawReceipt(m); } catch (e) { cv = null; }
+      if (!cv) {
+        btn.disabled = false; btn.textContent = '🖼️ 영수증 이미지 저장 (PNG)';
+        toast('이미지를 만들지 못했어요 — 다시 시도해 주세요');
+        return;
+      }
+      const name = 'neugyeohaeng-busan-receipt.png';
+      let dataUrl = '';
+      try { dataUrl = cv.toDataURL('image/png'); } catch (e) {}
+      const finish = function () {
+        btn.disabled = false; btn.textContent = '🖼️ 영수증 이미지 저장 (PNG)';
+        if (dataUrl && el.rcPrev) {
+          el.rcPrev.src = dataUrl;
+          if (el.rcPrevBox) { el.rcPrevBox.hidden = false; }
+          try { el.rcPrevBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+        toast('총결산 영수증 이미지를 저장했어요 🧾');
+      };
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (!blob) { endLinkDownload(dataUrl, name); finish(); return; }
+          let url = '';
+          try { url = URL.createObjectURL(blob); } catch (e) { endLinkDownload(dataUrl, name); finish(); return; }
+          const a = document.createElement('a');
+          a.href = url; a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} if (a.parentNode) a.parentNode.removeChild(a); }, 4000);
+          finish();
+        }, 'image/png');
+      } else {
+        endLinkDownload(dataUrl, name);
+        finish();
+      }
+    });
+  }
+
+  function endLinkDownload(dataUrl, name) {
+    if (!dataUrl) return;
+    const a = document.createElement('a');
+    a.href = dataUrl; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+  }
+
+  function endReceiptText(m) {
+    const L = [];
+    L.push('🧾 느그여행 in Busan — 총결산 영수증');
+    L.push('2026.11.28(토) ~ 11.29(일) · 5인');
+    L.push('');
+    L.push('총 지출 ' + won(m.d.total) + ' · 1인 ' + won(m.d.avg) + ' · ' + m.d.count + '건');
+    L.push('칭호: 💸 카드깡 최다빈도 ' + (m.t.owners.length ? endNames(m.t.owners) : '없음') + ' / 🏧 현금인출기 ' + (m.t.frees.length ? endNames(m.t.frees) : '없음'));
+    L.push('기록: 사진 ' + m.photos + '장 · 톡 ' + m.chat + ' · 메모 ' + m.memos + ' · 코스 ' + m.courses + '개');
+    if (END.lines.length) {
+      L.push('');
+      L.push('느그맨 5줄 요약');
+      END.lines.forEach(function (t, i) { L.push((i + 1) + '. ' + t); });
+    }
+    return L.join('\n');
+  }
+
+  /* ----- 열기/닫기 ----- */
+  function endOpen(auto) {
+    if (END.open) return;
+    showSheet(el.endSheet);
+    END.open = true;
+    try { localStorage.setItem(END_KEY, '1'); } catch (e) {}
+    try { el.endBody.scrollTop = 0; } catch (e) {}
+    END.lines = [];
+    endPaintAll();
+    endAskAi(false);
+  }
+
+  function endPaintCta() {
+    const show = endTripEnded() && !state.sim.on;
+    if (el.btnEnd) el.btnEnd.hidden = !show;
+    if (el.btnEnd2) el.btnEnd2.hidden = !show;
+  }
+
+  function endAutoOpen() {
+    if (END.open || state.sim.on || !endTripEnded()) return;
+    let seen = '';
+    try { seen = localStorage.getItem(END_KEY) || ''; } catch (e) {}
+    if (seen === '1') { endPaintCta(); return; }
+    endOpen(true);
+  }
+
+  function bindEnd() {
+    el.endSheet = $('#endSheet');
+    el.endBody = $('#endBody');
+    el.edRoll = $('#edRoll');
+    el.edStats = $('#edStats');
+    el.edAi = $('#edAi');
+    el.edAiMeta = $('#edAiMeta');
+    el.edSub = $('#edSub');
+    el.rcCard = $('#rcCard');
+    el.rcPrev = $('#rcPrev');
+    el.rcPrevBox = $('#rcPrevBox');
+    el.btnEnd = $('#btnEnd');
+    el.btnEnd2 = $('#btnEnd2');
+    el.btnEndClose = $('#btnEndClose');
+    el.btnEndAi = $('#btnEndAi');
+    el.btnRcSave = $('#btnRcSave');
+    el.btnRcCopy = $('#btnRcCopy');
+
+    if (el.btnEnd) el.btnEnd.addEventListener('click', function () { endOpen(false); });
+    if (el.btnEnd2) el.btnEnd2.addEventListener('click', function () { endOpen(false); });
+    if (el.btnEndClose) el.btnEndClose.addEventListener('click', function () { closeSheets(); });
+    if (el.btnEndAi) el.btnEndAi.addEventListener('click', function () { endAskAi(true); });
+    if (el.btnRcSave) el.btnRcSave.addEventListener('click', function () {
+      el.rcPrevBox.hidden = true;
+      endSavePng();
+    });
+    if (el.btnRcCopy) el.btnRcCopy.addEventListener('click', function () {
+      copyText(endReceiptText(endModel())).then(function () { toast('단톡방에 붙여넣을 텍스트를 복사했어요 📋'); })
+        .catch(function () { toast('복사하지 못했어요 — 길게 눌러 직접 복사해 주세요'); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && END.open) closeSheets();
+    });
+    endPaintCta();
+  }
+  /* ===== END-CREDITS-END ===== */
+
   /* ============ boot ============ */
   function boot() {
     bindTheme();
@@ -8947,7 +9695,21 @@
     bindAi();
     bindNotify();
     bindGame();
+    bindEnd();
     setInterval(refresh, 1000);
+
+    /* 종방연: 여행이 끝난 뒤 첫 접속이면 데이터가 붙는 걸 잠깐 기다렸다가 한 번만 자동으로 연다 */
+    (function () {
+      if (!endTripEnded()) return;
+      let tries = 0;
+      const tick = function () {
+        const ready = !!share.loadedAt && !!settle.loadedAt;
+        tries += 1;
+        if (ready || tries >= 12) { endAutoOpen(); return; }
+        setTimeout(tick, 500);
+      };
+      setTimeout(tick, 900);
+    })();
 
     /* 알림 클릭으로 들어온 경우 해당 화면 열기 (#chat / #settle) */
     const hash = String(location.hash || '');
