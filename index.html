@@ -2588,6 +2588,7 @@
 
   .endsheet{
     position:fixed;inset:0;z-index:105;display:flex;justify-content:center;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
     opacity:0;pointer-events:none;transition:opacity .26s;background:rgba(5,8,14,.9);
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
   }
@@ -9128,9 +9129,14 @@
     coin: '카메오', zero: '조연', wall: '카메오', ready: '카메오'
   };
 
-  const END_PROMPT = '우리 5인 부산 1박 2일 여행이 끝났어. 영화 엔딩 크레딧에 박을 "부산 여행 5줄 요약"을 써줘. ' +
-    '규칙: 정확히 5줄, 각 줄 42자 이내, 번호·불릿 없이 줄바꿈으로만 구분, 실제 톡방·메모·정산 데이터에 있는 사실만 사용, ' +
-    '과장 없이 유쾌한 반말, 마지막 5번째 줄은 단톡방에 박제할 한 줄 총평. 다른 말은 붙이지 마.';
+  const END_PROMPT = '우리 5인 부산 1박 2일 여행이 끝났어. 영화 엔딩 크레딧에 박을 "부산 여행 5줄 요약"을 써줘.\n' +
+    '규칙:\n' +
+    '- 정확히 5줄, 줄마다 42자 이내, 번호·불릿 없이 줄바꿈으로만 구분\n' +
+    '- context에 있는 사실(코스 이름·지출 금액·인원·톡/메모 개수·칭호·정산액)만 사용\n' +
+    '- context에 없는 인물·사건·음식·장소·에피소드는 절대 만들지 마. 데이터가 적으면 숫자와 코스 이름만으로 써\n' +
+    '- 과장 없이 유쾌한 반말\n' +
+    '- 5번째 줄은 단톡방에 박제할 한 줄 총평\n' +
+    '다른 설명은 붙이지 마.';
 
   /* 2026-11-29 17:28 KST(서울 도착) 이후면 여행 종료로 본다 */
   function endTripEnded() { return Date.now() >= Date.UTC(2026, 10, 29, 8, 28, 0); }
@@ -9415,16 +9421,27 @@
         t(str, W / 2, y, font, color, 'center'); y += gap;
       };
       const rule = function () {
+        y += 7;
         if (draw) {
           ctx.save(); ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
           ctx.beginPath(); ctx.moveTo(PAD, Math.round(y) + 0.5); ctx.lineTo(W - PAD, Math.round(y) + 0.5); ctx.stroke(); ctx.restore();
         }
-        y += 15;
+        y += 14;
+      };
+      const fit = function (str, maxW, font) {
+        ctx.font = font;
+        if (ctx.measureText(str).width <= maxW) return str;
+        let s = String(str);
+        while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+        return s + '…';
       };
       const row = function (k, v, big) {
         y += big ? 22 : 15;
-        t(k, PAD, y, mono('400', big ? 12 : 10.5), MUT);
-        t(v, W - PAD, y, mono(big ? '700' : '400', big ? 15 : 11), INK, 'right');
+        const kf = mono('400', big ? 12 : 10.5), vf = mono(big ? '700' : '400', big ? 15 : 11);
+        ctx.font = kf;
+        const maxV = (W - PAD * 2) - ctx.measureText(k).width - 16;
+        t(fit(k, 140, kf), PAD, y, kf, MUT);
+        t(fit(v, maxV, vf), W - PAD, y, vf, INK, 'right');
       };
       const wrap = function (str, maxW, font) {
         ctx.font = font;
@@ -9462,7 +9479,13 @@
       const frees = m.t.frees.length ? endNames(m.t.frees) : (m.d.count ? '없음' : '없음');
       y += 15; t('카드깡 최다빈도', PAD, y, mono('400', 10), MUT); t(owners, W - PAD, y, mono('700', 10.5), INK, 'right');
       y += 15; t('현금인출기', PAD, y, mono('400', 10), MUT); t(frees, W - PAD, y, mono('700', 10.5), INK, 'right');
-      if (m.big) { y += 15; t('최고 지출', PAD, y, mono('400', 10), MUT); t(m.big.title + ' ' + wonNum(m.big.amount), W - PAD, y, mono('700', 10.5), INK, 'right'); }
+      if (m.big) {
+        y += 15;
+        ctx.font = mono('400', 10);
+        const maxV = (W - PAD * 2) - ctx.measureText('최고 지출').width - 16;
+        t('최고 지출', PAD, y, mono('400', 10), MUT);
+        t(fit(m.big.title + ' ' + wonNum(m.big.amount), maxV, mono('700', 10.5)), W - PAD, y, mono('700', 10.5), INK, 'right');
+      }
       rule();
 
       /* 정산 표 */
@@ -9484,6 +9507,7 @@
         t(wonNum(share), 308, y, mono('400', 10), '#2a2822', 'right');
         t(bal === 0 ? '0' : (bal > 0 ? '+' : '−') + wonNum(Math.abs(bal)), W - PAD, y, mono('700', 10), bal < 0 ? ACC : '#2a2822', 'right');
       });
+      y += 4;
       rule();
 
       /* 느그맨 5줄 */
@@ -9503,13 +9527,15 @@
       /* 바코드 + 꼬리 */
       y += 8;
       if (draw) {
-        let x = PAD;
+        let x = PAD, bi = 0;
         ctx.fillStyle = INK;
-        bars.forEach(function (b) {
-          if (x + b.w > W - PAD) return;
+        while (bi < 400) {
+          const b = bars[bi % bars.length];
+          if (x + b.w > W - PAD) break;
           ctx.fillRect(x, y - 18, b.w, 18);
           x += b.w + b.g;
-        });
+          bi += 1;
+        }
       }
       y += 14;
       t('NO. 2026-1128-BUSAN · 박제용', PAD, y, mono('400', 8.5), '#8d8676');
